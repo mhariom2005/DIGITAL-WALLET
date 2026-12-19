@@ -1,0 +1,3 @@
+package com.hari.wallet.dto;
+import jakarta.validation.constraints.*; import java.math.BigDecimal; import java.time.Instant;
+public class WalletDtos {private WalletDtos(){} public record MoneyRequest(@NotNull @DecimalMin(value="0.01") @Digits(integer=17,fraction=2) BigDecimal amount,@Size(max=250) String description){} public record TransferRequest(@NotBlank @Email String recipientEmail,@NotNull @DecimalMin(value="0.01") @Digits(integer=17,fraction=2) BigDecimal amount,@Size(max=250) String description){} public record WalletResponse(long walletId,BigDecimal balance,long version){} public record TransactionResponse(long id,String reference,String type,String status,BigDecimal amount,String description,Instant createdAt){} }

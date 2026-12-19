@@ -1,0 +1,26 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: walletdb
+      MYSQL_USER: wallet
+      MYSQL_PASSWORD: walletpass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - wallet_mysql:/var/lib/mysql
+  app:
+    build: .
+    depends_on:
+      - mysql
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/walletdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: wallet
+      DB_PASSWORD: walletpass
+      DB_DRIVER: com.mysql.cj.jdbc.Driver
+      JWT_SECRET: replace-this-with-a-long-random-production-secret-key
+    ports:
+      - "8080:8080"
+volumes:
+  wallet_mysql:
